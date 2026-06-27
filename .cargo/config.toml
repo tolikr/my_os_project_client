@@ -1,0 +1,13 @@
+[build]
+# Навсегда привязываем этот проект к архитектуре RISC-V 64-bit
+target = "riscv64gc-unknown-none-elf"
+
+[target.riscv64gc-unknown-none-elf]
+rustflags = [
+    # Передаем линкеру наш скрипт разметки памяти
+    "-C", "link-arg=-Tuser.ld",
+]
+
+[unstable]
+# Просим Cargo самому собрать библиотеку core из исходников под RISC-V
+build-std = ["core"]

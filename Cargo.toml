@@ -1,0 +1,11 @@
+[package]
+name = "user_app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Нам не нужны внешние зависимости, только голый core
+
+[profile.release]
+panic = "abort"
+opt-level = 3
